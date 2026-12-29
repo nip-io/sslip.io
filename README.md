@@ -1,7 +1,7 @@
 # sslip.io
 
-[![Production Nameservers](https://github.com/cunnie/sslip.io/actions/workflows/nameservers.yml/badge.svg)](https://github.com/cunnie/sslip.io/actions/workflows/nameservers.yml)
-[![CI Tests](https://github.com/cunnie/sslip.io/actions/workflows/ci-tests.yml/badge.svg)](https://github.com/cunnie/sslip.io/actions/workflows/ci-tests.yml)
+[![Production Nameservers](https://github.com/nip-io/sslip.io/actions/workflows/nameservers.yml/badge.svg)](https://github.com/nip-io/sslip.io/actions/workflows/nameservers.yml)
+[![CI Tests](https://github.com/nip-io/sslip.io/actions/workflows/ci-tests.yml/badge.svg)](https://github.com/nip-io/sslip.io/actions/workflows/ci-tests.yml)
 ![QPS Badge](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/cunnie/67dc2a78c9ac6032db05027727c63ea1/raw/qps.json)
 
 _sslip.io_ is a DNS server that maps specially-crafted DNS A records to IP
@@ -15,7 +15,7 @@ developers; the website targets users.
 ## Quick Start
 
 ```bash
-git clone https://github.com/cunnie/sslip.io.git
+git clone https://github.com/nip-io/sslip.io.git
 cd sslip.io
 go mod tidy
 sudo go run .

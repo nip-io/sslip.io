@@ -22,8 +22,6 @@ import (
 	"golang.org/x/net/dns/dnsmessage"
 )
 
-//go:generate go run github.com/maxbrunsfeld/counterfeiter/v6 -generate
-
 // Xip is meant to be a singleton that holds global state for the DNS server
 type Xip struct {
 	DnsAmplificationAttackDelay chan struct{}           // for throttling metrics.status.sslip.io

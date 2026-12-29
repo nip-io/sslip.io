@@ -21,7 +21,7 @@ import (
 
 func main() {
 	var blocklistURL = flag.String("blocklistURL",
-		"https://raw.githubusercontent.com/cunnie/sslip.io-blocklist/main/blocklist.txt",
+		"https://raw.githubusercontent.com/nip-io/blocklist/main/blocklist.txt",
 		`URL containing a list of non-resolvable IPs/names/CIDRs, usually phishing or scamming sites. `+
 			`Examples: "file:///dev/null", "file://etc/blocklist.txt"`)
 	var nameservers = flag.String("nameservers", "",

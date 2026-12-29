@@ -204,11 +204,11 @@ for NS in ns-{00,01}.nip.io ns-ovh.sslip.io; do
 done | grep Blocklist
 ```
 
-- Browse to <https://github.com/cunnie/sslip.io/releases/new> to draft a new release
+- Browse to <https://github.com/nip-io/sslip.io/releases/new> to draft a new release
 - Drag and drop the executables in `bin/` to the _Attach binaries..._ section.
 - Click "Publish release"
 
-Trigger a new workflow to publish the Docker image: <https://github.com/cunnie/sslip.io/actions/workflows/docker-sslip.io-dns-server.yml>
+Trigger a new workflow to publish the Docker image: <https://github.com/nip-io/sslip.io/actions/workflows/docker-sslip.io-dns-server.yml>
 
 Update the webservers' HTML with new versions:
 
@@ -216,7 +216,7 @@ Update the webservers' HTML with new versions:
 BLOCKED_HOST=blocked
 ssh $BLOCKED_HOST sudo curl -L -o /var/www/sslip.io/index.html https://raw.githubusercontent.com/cunnie/nip.io/main/index.html
 ssh $BLOCKED_HOST sudo curl -L -o /var/www/sslip.io/experimental.html https://raw.githubusercontent.com/cunnie/nip.io/main/experimental.html
-ssh $BLOCKED_HOST sudo curl -L -o /var/www/blocked/index.html https://raw.githubusercontent.com/cunnie/sslip.io/main/k8s/document_root_nip.io/blocked.html
+ssh $BLOCKED_HOST sudo curl -L -o /var/www/blocked/index.html https://raw.githubusercontent.com/nip-io/sslip.io/main/k8s/document_root_nip.io/blocked.html
 ```
 
-Browse to <https://github.com/cunnie/sslip.io/actions/workflows/nameservers.yml>, trigger the workflow, and check that everything is green.
+Browse to <https://github.com/nip-io/sslip.io/actions/workflows/nameservers.yml>, trigger the workflow, and check that everything is green.
