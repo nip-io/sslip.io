@@ -116,7 +116,7 @@ EOF
 chmod 644 /etc/systemd/system/sslip.io-dns.service
 
 curl -L -o /usr/bin/sslip.io-dns-server \
-  https://github.com/nip-io/sslip.io/releases/download/6.2.1/sslip.io-dns-server-linux-amd64
+  https://github.com/nip-io/sslip.io/releases/download/6.2.2/sslip.io-dns-server-linux-amd64
 chmod +x /usr/bin/sslip.io-dns-server
 
 systemctl daemon-reload
