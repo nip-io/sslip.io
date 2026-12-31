@@ -49,7 +49,8 @@ resource "proxmox_virtual_environment_vm" "dnstap" {
     size         = 64 # Size in GiB
   }
 
-  # 421GB == 1.56G records ("count(*)")
+  # 1.22 TiB == 41.4G records (~32 bytes/record), 2026-12-14 to 2026-12-30: ~73 GiB/day,
+  # so the 30-day TTL (up to 31 days kept) needs ~2.2 TiB
   # 3 TiB data disk on local-zfs (guest sees /dev/sdb)
   disk {
     datastore_id = "local-zfs"

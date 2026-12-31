@@ -248,6 +248,14 @@ runcmd:
         toIPv6OrNull(IPv6NumToString(toFixedString(unhex(regexpExtract(qname, '(^|\\.)([[:xdigit:]]{32})($|\\.)', 2)), 16))),
       NULL)
     SQL
+  # Keep 30 days of data. ttl_only_drop_parts: drop a day's partition once all its rows have
+  # expired (so up to 31 days are kept) instead of rewriting parts to delete individual rows.
+  # ALTER, not CREATE TABLE: the disk may be preserved
+  - |
+    clickhouse-client --multiquery <<'SQL'
+    ALTER TABLE records MODIFY SETTING ttl_only_drop_parts = 1;
+    ALTER TABLE records MODIFY TTL timestamp + INTERVAL 30 DAY;
+    SQL
   - curl -L -o /tmp/dnscollector.tar.gz https://github.com/dmachard/DNS-collector/releases/download/v3.3.9/DNS-collector_3.3.9_linux_amd64.tar.gz
   - tar -xzf /tmp/dnscollector.tar.gz -C /usr/bin dnscollector
   - chmod +x /usr/bin/dnscollector
